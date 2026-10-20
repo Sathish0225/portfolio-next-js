@@ -120,14 +120,10 @@ export function Navbar() {
 
   // Adjust the backdrop blur and color based on theme
   const isScrolledBgClass =
-    resolvedTheme === "dark"
-      ? "bg-background/30 backdrop-blur-md border-[0.5px] border-white/10 shadow-[0_8px_32px_rgba(255,255,255,0.03)]"
-      : "bg-background/40 backdrop-blur-md border-[0.5px] border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.1)]";
+    "bg-background/75 backdrop-blur-xl border border-border shadow-lg shadow-black/5";
 
   const notScrolledBgClass =
-    resolvedTheme === "dark"
-      ? "bg-background/20 backdrop-blur-sm border-[0.5px] border-white/5"
-      : "bg-background/20 backdrop-blur-sm border-[0.5px] border-white/10";
+    "bg-background/40 backdrop-blur-md border border-border/60";
 
   if (!mounted) return null;
 
@@ -146,7 +142,7 @@ export function Navbar() {
             animate="visible"
             exit="exit"
             className={cn(
-              "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 rounded-xl py-3 px-4",
+              "fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-6xl z-50 transition-all duration-300 rounded-full py-2 pl-5 pr-2",
               isScrolled ? isScrolledBgClass : notScrolledBgClass,
             )}
           >
@@ -192,9 +188,9 @@ export function Navbar() {
                         <Link
                           href={item.href}
                           className={cn(
-                            "px-4 py-2 rounded-md text-sm font-medium transition-all hover:text-primary hover:bg-muted/50 variable-font",
+                            "px-4 py-2 rounded-full text-sm font-medium transition-colors hover:text-foreground",
                             activeSection === item.href
-                              ? "text-primary bg-muted/60 font-variation-settings: 'wght' 600"
+                              ? "bg-accent text-accent-foreground"
                               : "text-muted-foreground",
                           )}
                           onClick={() => setActiveSection(item.href)}
@@ -208,7 +204,7 @@ export function Navbar() {
 
                 <div className="flex gap-1">
                   {/* Theme toggle - Right aligned with fixed width */}
-                  <div className="w-[160px] flex justify-end">
+                  <div className="w-[160px] flex items-center justify-end gap-2">
                     <motion.div
                       initial={{ opacity: 0, scale: 0 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -220,6 +216,13 @@ export function Navbar() {
                     >
                       <ThemeSwitch />
                     </motion.div>
+                    <Button
+                      asChild
+                      size="sm"
+                      className="hidden rounded-full md:inline-flex"
+                    >
+                      <Link href="/contact">Let&apos;s talk</Link>
+                    </Button>
                   </div>
 
                   {/* Mobile Navigation */}
@@ -281,8 +284,8 @@ export function Navbar() {
                                   className={cn(
                                     "block py-3 px-4 text-lg font-medium rounded-md transition-colors",
                                     activeSection === item.href
-                                      ? "text-primary bg-muted/60"
-                                      : "text-muted-foreground hover:text-primary hover:bg-muted/30",
+                                      ? "bg-accent text-accent-foreground"
+                                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                                   )}
                                   onClick={() => setActiveSection(item.href)}
                                 >

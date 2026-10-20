@@ -38,10 +38,7 @@ export function SkillsShowcase() {
     : categories[0];
 
   return (
-    <section
-      id="skills"
-      className="relative overflow-hidden border-y bg-muted/20 py-16 md:py-24"
-    >
+    <section id="skills" className="relative overflow-hidden py-16 md:py-24">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -left-48 top-20 h-[400px] w-[400px] rounded-full bg-primary/5 blur-3xl" />
@@ -59,21 +56,17 @@ export function SkillsShowcase() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-2xl"
         >
-          <Badge
-            variant="outline"
-            className="mb-4 gap-2 rounded-full px-3 py-1"
-          >
-            <Code2 className="h-3.5 w-3.5 text-primary" />
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
             Engineering Toolkit
-          </Badge>
+          </p>
 
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Technologies I <span className="text-primary">Build With</span>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+            Technologies I <span className="text-gradient">Build With</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+          <p className="mt-3 text-muted-foreground">
             A production-focused technology stack built through years of
             developing web, mobile, cloud, and enterprise applications.
           </p>
@@ -123,8 +116,8 @@ export function SkillsShowcase() {
           className="mt-10 md:mt-14"
         >
           <Tabs defaultValue={defaultCategory} className="w-full">
-            <div className="mb-8 flex justify-center">
-              <TabsList className="h-auto max-w-5xl flex-wrap justify-center gap-1.5 bg-muted/60 p-1.5">
+            <div className="mb-4 flex justify-center">
+              <TabsList className="h-12 flex-wrap justify-center gap-1.5 bg-muted/60 p-1.5">
                 {categories.map((category) => {
                   const Icon = categoryIcons[category];
 

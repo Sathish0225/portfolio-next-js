@@ -2,7 +2,7 @@
 
 import React, { JSX } from "react";
 import Image from "next/image";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,43 +12,14 @@ import {
   Tag,
 } from "lucide-react";
 
-import { projects } from "@/data/projects";
+import { Project } from "@/data/projects";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-export default function ProjectPage() {
+export function ProjectDetail({ project }: { project: Project }) {
   const router = useRouter();
-  const params = useParams();
-
-  const slug = Array.isArray(params?.slug)
-    ? params.slug[0]
-    : (params?.slug?.toString() ?? "");
-
-  const project = projects.find((item) => item.id === slug);
-
-  /*
-   * Project not found
-   */
-  if (!project) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">Project Not Found</h1>
-
-          <p className="mt-2 text-muted-foreground">
-            The project you are looking for does not exist.
-          </p>
-
-          <Button onClick={() => router.push("/projects")} className="mt-6">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Projects
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   const formatDate = (dateString?: string) => {
     if (!dateString) return "Date unavailable";

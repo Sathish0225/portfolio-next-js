@@ -7,12 +7,12 @@ import { Layers3 } from "lucide-react";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Badge } from "@/components/ui/badge";
 import {
+  Project,
   ProjectCategory,
   projectCategoryConfig,
-  projects,
 } from "@/data/projects";
 
-export default function ProjectsPage() {
+export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("All");
 
   const filteredProjects = useMemo(() => {
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
     }
 
     return projects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
+  }, [activeFilter, projects]);
 
   const featuredProjects = filteredProjects.filter(
     (project) => project.featured,

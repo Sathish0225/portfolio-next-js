@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { BookOpen } from "lucide-react";
 
 import { BlogCard } from "@/components/blogs/blog-card";
-import { blogs } from "@/data/blogs";
+import { Blog } from "@/data/blogs";
 
-export default function BlogPage() {
+export function BlogList({ blogs }: { blogs: Blog[] }) {
   return (
     <section className="py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">

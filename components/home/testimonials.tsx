@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Quote, UserRound } from "lucide-react";
+import { Quote } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 interface Testimonial {
@@ -70,7 +69,7 @@ export function Testimonials() {
   return (
     <section
       id="recommendations"
-      className="relative overflow-hidden border-y bg-muted/20 py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -86,21 +85,17 @@ export function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-2xl"
         >
-          <Badge
-            variant="outline"
-            className="mb-4 gap-2 rounded-full px-3 py-1"
-          >
-            <UserRound className="h-3.5 w-3.5 text-primary" />
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
             Professional Recommendations
-          </Badge>
+          </p>
 
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            What People <span className="text-primary">Say About My Work</span>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+            What People <span className="text-gradient">Say About My Work</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+          <p className="mt-3 text-muted-foreground">
             Feedback from managers, engineers, designers, and colleagues I have
             worked with throughout my career.
           </p>

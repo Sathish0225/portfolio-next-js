@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 interface EngineeringHighlight {
   icon: LucideIcon;
@@ -86,7 +85,7 @@ export function Achievements() {
   return (
     <section
       id="highlights"
-      className="relative overflow-hidden border-y bg-muted/20 py-16 md:py-24"
+      className="relative overflow-hidden py-16 md:py-24"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -102,21 +101,17 @@ export function Achievements() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-2xl"
         >
-          <Badge
-            variant="outline"
-            className="mb-4 gap-2 rounded-full px-3 py-1"
-          >
-            <Server className="h-3.5 w-3.5 text-primary" />
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-primary">
             Engineering Experience
-          </Badge>
+          </p>
 
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            What I&apos;ve <span className="text-primary">Built & Solved</span>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
+            What I&apos;ve <span className="text-gradient">Built & Solved</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
+          <p className="mt-3 text-muted-foreground">
             Selected engineering work across enterprise applications, mobile
             systems, cloud infrastructure, security, and emerging AI
             technologies.

@@ -32,28 +32,52 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full pt-8 pb-4 border-t bg-background/60 backdrop-blur-sm">
+    <footer className="w-full pb-6 pt-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="container px-4 md:px-6 mx-auto"
+        className="container mx-auto max-w-6xl px-4 sm:px-6"
       >
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {/* Call to action */}
+        <div className="bento relative mb-14 overflow-hidden p-8 text-center sm:p-12">
+          <div className="pointer-events-none absolute left-1/2 top-0 h-48 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/25 blur-3xl" />
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Have a project in mind?{" "}
+            <span className="text-gradient">Let&apos;s build it.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+            I&apos;m open to full-time roles and interesting collaborations in
+            Singapore, India and remote.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg" className="rounded-full">
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full">
+              <a href="mailto:rssathishkumar@icloud.com">
+                <Mail className="mr-1 h-4 w-4" />
+                rssathishkumar@icloud.com
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 border-t pt-10 md:grid-cols-2 lg:grid-cols-4">
           {/* About Section */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold">Sathishkumar Ranganathan</h3>
+            <h3 className="font-display text-lg font-bold">Sathishkumar Ranganathan</h3>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Full-stack Software Developer passionate about creating scalable
-              web applications and smart systems with React.js, Next.js, PHP,
-              and Flutter.
+              Full-stack software engineer building enterprise platforms,
+              mobile apps and AI-powered tools with Laravel, React, Node.js,
+              Flutter and AWS.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold">Quick Links</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">Quick Links</h3>
             <ul className="space-y-2">
               <li>
                 <Link
@@ -94,7 +118,7 @@ export function Footer() {
 
           {/* Connect */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold">Connect</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">Connect</h3>
             <div className="flex flex-wrap gap-2">
               {socialLinks.map((social) => (
                 <Button
@@ -119,7 +143,7 @@ export function Footer() {
 
           {/* Keyboard Shortcuts */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold">Keyboard Shortcuts</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">Keyboard Shortcuts</h3>
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <div className="flex gap-1">

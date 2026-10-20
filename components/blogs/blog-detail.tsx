@@ -1,11 +1,11 @@
 "use client";
 
-import React, { JSX, useEffect, useMemo, useState } from "react";
+import React, { JSX, useState } from "react";
 import Image from "next/image";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Calendar, Check, Clock, Share2, Tag } from "lucide-react";
 
-import { blogs, Blog } from "@/data/blogs";
+import { Blog } from "@/data/blogs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -293,29 +293,13 @@ function renderBlogContent(content: string): JSX.Element {
   return <div className="space-y-1 text-[16px] sm:text-[17px]">{elements}</div>;
 }
 
-export default function BlogPage() {
+export function BlogDetail({ blog }: { blog: Blog }) {
   const router = useRouter();
-  const params = useParams();
-
-  const slug = params?.slug?.toString() ?? "";
-
-  const blog = useMemo<Blog | null>(() => {
-    return blogs.find((item) => item.id === slug) ?? null;
-  }, [slug]);
 
   const [isCopied, setIsCopied] = useState(false);
 
-  /* Redirect if blog doesn't exist */
-  useEffect(() => {
-    if (slug && !blog) {
-      router.replace("/blog");
-    }
-  }, [blog, router, slug]);
-
   /* Share */
   const handleShare = async () => {
-    if (!blog) return;
-
     const shareData = {
       title: blog.title,
       text: blog.excerpt,
@@ -339,19 +323,6 @@ export default function BlogPage() {
       console.error("Unable to share blog:", error);
     }
   };
-
-  /* Loading / redirect state */
-  if (!blog) {
-    return (
-      <div className="flex min-h-[50vh] items-center justify-center px-4">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-
-          <p className="text-sm text-muted-foreground">Loading article...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <main className="min-h-screen bg-background">

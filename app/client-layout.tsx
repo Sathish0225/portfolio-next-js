@@ -21,7 +21,7 @@ const StarsCanvas = dynamic(
 
 const fontSans = FontSans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
 });
 
 const fontDisplay = localFont({
@@ -42,7 +42,7 @@ const fontDisplay = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-display",
+  variable: "--font-satoshi",
 });
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {

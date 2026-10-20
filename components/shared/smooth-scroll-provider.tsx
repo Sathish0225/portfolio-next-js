@@ -67,7 +67,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, [pathname]); // Re-run when pathname changes
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
         initial="initial"

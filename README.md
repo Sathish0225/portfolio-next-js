@@ -1,6 +1,6 @@
 # Sathishkumar Ranganathan Portfolio
 
-A modern, responsive portfolio website built with Next.js 14, Tailwind CSS, and Framer Motion featuring a stunning dark mode with animated stars background.
+A modern, responsive portfolio website built with Next.js 15, Tailwind CSS, and Framer Motion featuring a stunning dark mode with animated stars background.
 
 ![Portfolio Preview](./public/images/og-image.jpg)
 
@@ -13,6 +13,7 @@ Live Website: [https://skportfolio.dev](https://www.skportfolio.dev/)
 - [Technologies](#technologies)
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
+- [Adding Blog Posts & Projects](#adding-blog-posts--projects)
 - [Customization](#customization)
 - [Deployment](#deployment)
 
@@ -38,7 +39,8 @@ This portfolio website showcases my projects, experience, and skills with a focu
 
 ## Technologies
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 15 (App Router)
+- **Content**: Markdown files with frontmatter (gray-matter)
 - **Styling**: Tailwind CSS v4
 - **Animations**:
   - Framer Motion
@@ -103,12 +105,17 @@ This portfolio website showcases my projects, experience, and skills with a focu
 │   ├── 3d-card.tsx           # 3D hover effect card
 │   ├── black-hole-video.tsx   # Black hole video component
 │   └── star-background.tsx    # Star background component
+├── content/                   # Markdown content (no code changes needed)
+│   ├── blogs/                 # One .md file per blog post
+│   └── projects/              # One .md file per project
 ├── data/                      # Static data files
-│   ├── projects.ts            # Projects data
+│   ├── blogs.ts               # Blog type
+│   ├── projects.ts            # Project type and categories
 │   ├── experience.ts          # Experience data
 │   ├── skills.ts              # Skills data
 │   └── social.ts              # Social links data
 ├── lib/                       # Utility functions
+│   ├── content.ts             # Loads Markdown from content/
 │   └── utils.ts               # Helper functions
 ├── public/                    # Static assets
 │   ├── fonts/                 # Custom fonts
@@ -117,13 +124,29 @@ This portfolio website showcases my projects, experience, and skills with a focu
 └── package.json               # Project dependencies
 ```
 
+## Adding Blog Posts & Projects
+
+Blog posts and projects are plain Markdown files — you never need to touch the code to publish one.
+
+1. Copy `content/blogs/_template.md` (or `content/projects/_template.md`).
+2. Rename it to the URL slug you want, e.g. `content/blogs/my-new-post.md` → `/blog/my-new-post`.
+3. Fill in the frontmatter (title, date, tags, image…) and write the body in Markdown.
+4. Put images in `public/images/blogs/` or `public/images/projects/<project>/`.
+5. Commit and push. Vercel rebuilds and the new page appears.
+
+You can do all of this from the GitHub website too: open the `content/` folder, choose **Add file → Create new file**, paste the template, and commit.
+
+- Newest `date` shows first; add `order: 1` to pin an item to the top.
+- `featured: true` puts a project on the home page.
+- `published: false` hides a post or project without deleting it.
+- Files starting with `_` are ignored.
+
 ## Customization
 
 ### Personal Information
 
 Edit the following files to update with your information:
 
-- `data/projects.ts`: Add your projects
 - `data/experience.ts`: Add your work and research experience
 - `data/skills.ts`: Update your technical skills
 - `data/social.ts`: Update your social media links
@@ -164,4 +187,4 @@ For other platforms, refer to the [Next.js deployment documentation](https://nex
 
 ---
 
-© 2025 Sathishkumar Ranganathan. All Rights Reserved.
+© 2026 Sathishkumar Ranganathan. All Rights Reserved.
