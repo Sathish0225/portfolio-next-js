@@ -2,10 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Layers3 } from "lucide-react";
 
 import { ProjectCard } from "@/components/projects/project-card";
-import { Badge } from "@/components/ui/badge";
+import { SectionHeader } from "@/components/shared/section-header";
 import {
   Project,
   ProjectCategory,
@@ -30,49 +29,29 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const otherProjects = filteredProjects.filter((project) => !project.featured);
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24">
-      {/* Background */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[-200px] top-20 h-[400px] w-[400px] rounded-full bg-primary/5 blur-3xl" />
+    <section className="relative">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-grid opacity-60" />
 
-        <div className="absolute bottom-[-200px] right-[-150px] h-[450px] w-[450px] rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
-      <div className="container mx-auto max-w-7xl px-4 md:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <Badge
-            variant="outline"
-            className="mb-4 gap-2 rounded-full px-3 py-1"
-          >
-            <Layers3 className="h-3.5 w-3.5 text-primary" />
-            Engineering Portfolio
-          </Badge>
-
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Selected <span className="text-primary">Engineering Work</span>
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-            Production systems, enterprise applications, mobile platforms, and
-            AI-powered solutions designed and built across my engineering
-            career.
-          </p>
-        </motion.div>
+      <div className="container mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-20">
+        <SectionHeader
+          asPageTitle
+          eyebrow="Projects"
+          title={
+            <>
+              Selected <span className="text-gradient">engineering work</span>
+            </>
+          }
+          description="Production systems, enterprise applications, mobile platforms and AI-powered products built across my career."
+        />
 
         {/* Categories */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-10 flex justify-center"
+          className="mt-8"
         >
-          <div className="flex max-w-4xl flex-wrap justify-center gap-2">
+          <div className="flex flex-wrap gap-2">
             {projectCategoryConfig.map((category) => {
               const Icon = category.icon;
               const active = activeFilter === category.value;

@@ -3,37 +3,26 @@
 import { motion } from "framer-motion";
 import { BookOpen } from "lucide-react";
 
+import { SectionHeader } from "@/components/shared/section-header";
+
 import { BlogCard } from "@/components/blogs/blog-card";
 import { Blog } from "@/data/blogs";
 
 export function BlogList({ blogs }: { blogs: Blog[] }) {
   return (
-    <section className="py-12 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* Header */}
-        <motion.header
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-4 text-center"
-        >
-          <div className="flex items-center gap-2 text-primary">
-            <BookOpen className="h-5 w-5" />
-            <span className="text-sm font-medium uppercase tracking-wider">
-              Blog
-            </span>
-          </div>
-
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Latest Articles
-          </h1>
-
-          <p className="text-muted-foreground md:text-lg md:leading-relaxed">
-            Thoughts on technology, development practices, and industry
-            insights. Sharing knowledge and experiences from the world of
-            software development.
-          </p>
-        </motion.header>
+    <section className="relative">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-grid opacity-60" />
+      <div className="container mx-auto max-w-7xl px-4 py-12 md:px-6 md:py-20">
+        <SectionHeader
+          asPageTitle
+          eyebrow="Blog"
+          title={
+            <>
+              Notes from <span className="text-gradient">the work</span>
+            </>
+          }
+          description="Thoughts on technology, development practices and lessons learned building software."
+        />
 
         {/* Blog Grid */}
         {blogs.length > 0 ? (

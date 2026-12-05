@@ -1,9 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
   BrainCircuit,
-  BriefcaseBusiness,
   Cloud,
   Code2,
   Database,
@@ -11,423 +10,320 @@ import {
   Layers3,
   Lightbulb,
   LockKeyhole,
-  LucideIcon,
+  MapPin,
   MessageSquare,
   Smartphone,
   Users,
 } from "lucide-react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { SectionHeader } from "@/components/shared/section-header";
+import { Button } from "@/components/ui/button";
 import { education } from "@/data/education";
+
+export const metadata = {
+  title: "About | Sathishkumar Ranganathan",
+  description:
+    "Full-stack software developer in Singapore with 10+ years in IT, building web, mobile and AI-powered systems.",
+};
+
+const stats = [
+  { value: "10+", label: "Years in IT" },
+  { value: "5+", label: "Years full-stack" },
+  { value: "30+", label: "Projects shipped" },
+  { value: "AI", label: "Current focus" },
+];
 
 const engineeringAreas = [
   {
     icon: Code2,
     title: "Full-Stack Engineering",
     description:
-      "Designing and developing production web applications, RESTful APIs, backend services, and modern frontend experiences.",
+      "Production web applications, REST APIs, backend services and modern frontends.",
   },
   {
     icon: Smartphone,
-    title: "Web & Mobile Applications",
+    title: "Web & Mobile",
     description:
-      "Building cross-platform mobile applications with Flutter alongside responsive web applications using React and Next.js.",
+      "Cross-platform apps with Flutter and React Native alongside React and Next.js web apps.",
   },
   {
     icon: Cloud,
     title: "Cloud & Deployment",
     description:
-      "Deploying and maintaining production applications with cloud infrastructure, CI/CD workflows, monitoring, and performance optimization.",
+      "AWS, Docker and CI/CD pipelines, with monitoring and performance tuning in production.",
   },
   {
     icon: Database,
     title: "Data & Backend Systems",
     description:
-      "Designing relational and NoSQL data models, optimizing queries, and building maintainable backend architectures.",
+      "Relational and NoSQL data models, query optimisation and maintainable backend architecture.",
   },
   {
     icon: LockKeyhole,
     title: "Security & Access Control",
     description:
-      "Implementing authentication, authorization, RBAC, API security, and secure application development practices.",
+      "Authentication, RBAC, API security and secure development practices.",
   },
   {
     icon: BrainCircuit,
     title: "AI-Powered Applications",
     description:
-      "Currently expanding into Generative AI, LLM applications, RAG, embeddings, AI APIs, and intelligent application workflows.",
+      "LLM applications, RAG, embeddings and AI APIs woven into real product workflows.",
   },
 ];
 
 const principles = [
   {
     icon: Layers3,
-    number: "01",
-    title: "Build for Maintainability",
+    title: "Build for maintainability",
     description:
-      "I focus on clear architecture, separation of concerns, reusable components, and code that remains maintainable as systems evolve.",
+      "Clear architecture, separation of concerns and code that stays easy to change as systems grow.",
   },
   {
     icon: Lightbulb,
-    number: "02",
-    title: "Solve the Real Problem",
+    title: "Solve the real problem",
     description:
-      "Good engineering starts with understanding the business problem and choosing the simplest reliable solution that delivers measurable value.",
+      "Understand the business need first, then choose the simplest reliable solution that delivers value.",
   },
   {
     icon: Users,
-    number: "03",
-    title: "Collaborate & Communicate",
+    title: "Collaborate & communicate",
     description:
-      "I value clear communication, knowledge sharing, technical discussions, and close collaboration across engineering and business teams.",
+      "Clear communication, knowledge sharing and close work with engineering and business teams.",
   },
   {
     icon: MessageSquare,
-    number: "04",
-    title: "Keep Learning",
+    title: "Keep learning",
     description:
-      "I continuously explore new technologies and currently focus on applying AI capabilities to practical software engineering problems.",
+      "Continuously exploring new technology — right now, applying AI to practical engineering problems.",
   },
 ];
 
+const aiFocus = [
+  "Generative AI",
+  "LLM Applications",
+  "RAG",
+  "Embeddings",
+  "AI APIs",
+  "Agents & Workflows",
+];
+
+function delay(ms: number) {
+  return { animationDelay: `${ms}ms` };
+}
+
+const enter =
+  "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700";
+
 export default function AboutPage() {
   return (
-    <>
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -left-48 top-10 h-[450px] w-[450px] rounded-full bg-primary/5 blur-3xl" />
+    <div className="relative">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-grid opacity-60" />
 
-          <div className="absolute -bottom-48 -right-48 h-[450px] w-[450px] rounded-full bg-primary/5 blur-3xl" />
-        </div>
-
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mx-auto max-w-4xl text-center"
-          >
-            <Badge
-              variant="outline"
-              className="mb-5 gap-2 rounded-full px-3 py-1"
-            >
-              <BriefcaseBusiness className="h-3.5 w-3.5 text-primary" />
-              About Me
-            </Badge>
-
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-              Building Software That{" "}
-              <span className="text-primary">Solves Real Problems</span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-muted-foreground md:text-lg">
-              I&apos;m Sathishkumar Ranganathan, a Full-Stack Software Developer
-              with 10+ years of experience across software development, IT
-              infrastructure, web applications, mobile applications, and
-              cloud-based systems.
+      {/* Intro */}
+      <section className="container mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pt-20">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className={`bento p-6 md:p-10 lg:col-span-8 ${enter}`}>
+            <SectionHeader
+              asPageTitle
+              eyebrow="About me"
+              title={
+                <>
+                  Building software that{" "}
+                  <span className="text-gradient">solves real problems</span>
+                </>
+              }
+              description={
+                <>
+                  I&apos;m Sathishkumar Ranganathan, a full-stack software
+                  developer with 10+ years across software development, IT
+                  infrastructure, web, mobile and cloud systems.
+                </>
+              }
+            />
+            <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+              Most of my work is production systems for security, facilities
+              and operations teams — built with Laravel, React, Next.js,
+              Flutter, Node.js and AWS. Today I&apos;m extending that into
+              AI-powered applications: LLMs, RAG, embeddings and intelligent
+              workflows.
             </p>
-
-            <p className="mx-auto mt-4 max-w-3xl text-base leading-8 text-muted-foreground md:text-lg">
-              My core experience is in building production systems using
-              Laravel, React, Next.js, Flutter, Node.js, databases, and AWS.
-              I&apos;m currently expanding this foundation into AI-powered
-              application development, with a focus on Generative AI, LLMs, RAG,
-              embeddings, and intelligent software workflows.
-            </p>
-          </motion.div>
-
-          {/* Profile Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4"
-          >
-            <ProfileStat value="10+" label="Years in IT" />
-            <ProfileStat value="5+" label="Years Full-Stack" />
-            <ProfileStat value="Web + Mobile" label="Application Development" />
-            <ProfileStat value="AI" label="Current Specialization" />
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="border-y bg-muted/20 py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          <SectionHeader
-            icon={Code2}
-            eyebrow="Engineering Profile"
-            title={
-              <>
-                What I <span className="text-primary">Build</span>
-              </>
-            }
-            description="My experience covers the complete software development lifecycle, from architecture and implementation to deployment, maintenance, and continuous improvement."
-          />
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {engineeringAreas.map((area, index) => {
-              const Icon = area.icon;
-
-              return (
-                <motion.div
-                  key={area.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{
-                    duration: 0.45,
-                    delay: index * 0.05,
-                  }}
-                >
-                  <Card className="group h-full bg-card/70 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg">
-                    <CardContent className="p-6">
-                      <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
-                        <Icon className="h-5 w-5" />
-                      </div>
-
-                      <h3 className="font-semibold">{area.title}</h3>
-
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                        {area.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild className="rounded-full">
+                <Link href="/projects">
+                  See my work <ArrowRight className="ml-1 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-full">
+                <Link href="/contact">Get in touch</Link>
+              </Button>
+            </div>
           </div>
+
+          <div
+            style={delay(80)}
+            className={`bento group relative min-h-[320px] overflow-hidden lg:col-span-4 ${enter}`}
+          >
+            <Image
+              src="/images/profile.png"
+              alt="Sathishkumar Ranganathan"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 380px"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+              <p className="font-display text-lg font-bold">
+                Full-Stack Developer
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-white/75">
+                <MapPin className="h-3.5 w-3.5" />
+                Singapore
+              </p>
+            </div>
+          </div>
+
+          {stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              style={delay(160 + i * 60)}
+              className={`bento p-5 lg:col-span-3 ${enter}`}
+            >
+              <p className="font-display text-3xl font-bold text-gradient">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          <SectionHeader
-            icon={GraduationCap}
-            eyebrow="Education"
-            title={
-              <>
-                Academic <span className="text-primary">Background</span>
-              </>
-            }
-            description="My academic foundation and formal education."
-          />
-
-          <div className="mx-auto mt-10 max-w-4xl space-y-4">
-            {education.map((edu, index) => (
-              <motion.div
-                key={edu.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.08,
-                }}
+      {/* What I build */}
+      <section className="container mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
+        <SectionHeader
+          eyebrow="Engineering profile"
+          title={
+            <>
+              What I <span className="text-gradient">build</span>
+            </>
+          }
+          description="The full lifecycle — architecture, implementation, deployment and continuous improvement."
+        />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {engineeringAreas.map((area) => {
+            const Icon = area.icon;
+            return (
+              <div
+                key={area.title}
+                className="bento group p-6 transition-colors hover:border-primary/40"
               >
-                <Card className="transition-all duration-300 hover:border-primary/30 hover:shadow-md">
-                  <CardHeader className="p-5 pb-3 md:p-6 md:pb-3">
-                    <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-                      <div>
-                        <CardTitle className="text-lg md:text-xl">
-                          {edu.degree}
-                        </CardTitle>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 font-semibold">{area.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {area.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-                        <p className="mt-1 text-sm font-medium text-primary">
-                          {edu.institution}
-                        </p>
-                      </div>
+      {/* Focus + education */}
+      <section className="container mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
+        <div className="grid gap-4 lg:grid-cols-5">
+          <div className="bento relative overflow-hidden p-6 md:p-8 lg:col-span-3">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/15 blur-3xl" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <BrainCircuit className="h-6 w-6" />
+            </div>
+            <p className="mt-6 text-sm font-medium uppercase tracking-[0.18em] text-primary">
+              Current focus
+            </p>
+            <h2 className="mt-2 text-2xl font-bold md:text-3xl">
+              Expanding into <span className="text-gradient">AI engineering</span>
+            </h2>
+            <p className="mt-3 leading-7 text-muted-foreground">
+              Building practical depth in generative AI and putting it to work
+              in real products — from AI video pipelines to assistants inside
+              enterprise systems.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {aiFocus.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border bg-background/60 px-3 py-1 text-xs font-medium"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
 
-                      <Badge variant="outline" className="w-fit">
-                        {edu.startDate} - {edu.endDate}
-                      </Badge>
-                    </div>
-                  </CardHeader>
-
-                  <CardContent className="px-5 pb-5 pt-0 md:px-6 md:pb-6">
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                      <span>{edu.location}</span>
-
-                      {edu.gpa && (
-                        <>
-                          <span>•</span>
-                          <span>CGPA: {edu.gpa}</span>
-                        </>
-                      )}
-                    </div>
-
-                    {edu.description && (
-                      <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                        {edu.description}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
+          <div className="bento p-6 md:p-8 lg:col-span-2">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <GraduationCap className="h-6 w-6" />
+            </div>
+            <p className="mt-6 text-sm font-medium uppercase tracking-[0.18em] text-primary">
+              Education
+            </p>
+            {education.map((edu) => (
+              <div key={edu.id} className="mt-2">
+                <h3 className="text-xl font-bold">{edu.degree}</h3>
+                <p className="mt-1 text-sm font-medium text-primary">
+                  {edu.institution}
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {edu.startDate} – {edu.endDate} · {edu.location}
+                </p>
+                {edu.gpa && (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    CGPA {edu.gpa}
+                  </p>
+                )}
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y bg-muted/20 py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mx-auto max-w-4xl"
-          >
-            <Card className="overflow-hidden border-primary/20 bg-card/70 shadow-lg backdrop-blur">
-              <CardContent className="p-6 md:p-10">
-                <div className="flex flex-col gap-6 md:flex-row md:items-start">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                    <BrainCircuit className="h-7 w-7" />
+      {/* Principles */}
+      <section className="container mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
+        <SectionHeader
+          eyebrow="Principles"
+          title={
+            <>
+              How I <span className="text-gradient">work</span>
+            </>
+          }
+          description="The habits that guide how I approach engineering and problem solving."
+        />
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {principles.map((principle, i) => {
+            const Icon = principle.icon;
+            return (
+              <div key={principle.title} className="bento flex gap-5 p-6">
+                <span className="font-display text-3xl font-bold text-primary/30">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-primary" />
+                    <h3 className="font-semibold">{principle.title}</h3>
                   </div>
-
-                  <div>
-                    <Badge variant="outline" className="mb-3 rounded-full">
-                      Current Focus
-                    </Badge>
-
-                    <h2 className="text-2xl font-bold md:text-3xl">
-                      Expanding Into AI Engineering
-                    </h2>
-
-                    <p className="mt-4 leading-7 text-muted-foreground">
-                      I&apos;m currently building practical knowledge in
-                      Generative AI and exploring how AI capabilities can be
-                      integrated into real-world software products.
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {[
-                        "Generative AI",
-                        "LLM Applications",
-                        "RAG",
-                        "Embeddings",
-                        "AI APIs",
-                        "Intelligent Workflows",
-                      ].map((technology) => (
-                        <Badge key={technology} variant="secondary">
-                          {technology}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {principle.description}
+                  </p>
                 </div>
-              </CardContent>
-            </Card>
-          </motion.div>
+              </div>
+            );
+          })}
         </div>
       </section>
-
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto max-w-6xl px-4 md:px-6">
-          <SectionHeader
-            icon={Lightbulb}
-            eyebrow="Engineering Principles"
-            title={
-              <>
-                How I <span className="text-primary">Work</span>
-              </>
-            }
-            description="The principles that guide how I approach software engineering and problem solving."
-          />
-
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {principles.map((principle, index) => {
-              const Icon = principle.icon;
-
-              return (
-                <motion.div
-                  key={principle.number}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.45,
-                    delay: index * 0.08,
-                  }}
-                >
-                  <Card className="group h-full transition-all duration-300 hover:border-primary/30 hover:shadow-md">
-                    <CardContent className="flex gap-5 p-6">
-                      <div className="shrink-0">
-                        <span className="text-sm font-bold text-primary/60">
-                          {principle.number}
-                        </span>
-                      </div>
-
-                      <div className="flex-1">
-                        <div className="mb-3 flex items-center gap-3">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                            <Icon className="h-4 w-4" />
-                          </div>
-
-                          <h3 className="font-semibold">{principle.title}</h3>
-                        </div>
-
-                        <p className="text-sm leading-6 text-muted-foreground">
-                          {principle.description}
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-interface SectionHeaderProps {
-  icon: LucideIcon;
-  eyebrow: string;
-  title: React.ReactNode;
-  description: string;
-}
-
-function SectionHeader({
-  icon: Icon,
-  eyebrow,
-  title,
-  description,
-}: SectionHeaderProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.5 }}
-      className="mx-auto max-w-3xl text-center"
-    >
-      <Badge variant="outline" className="mb-4 gap-2 rounded-full px-3 py-1">
-        <Icon className="h-3.5 w-3.5 text-primary" />
-        {eyebrow}
-      </Badge>
-
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-        {title}
-      </h2>
-
-      <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-        {description}
-      </p>
-    </motion.div>
-  );
-}
-
-function ProfileStat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="rounded-xl border bg-card/60 p-4 text-center shadow-sm backdrop-blur">
-      <div className="text-xl font-bold text-primary md:text-2xl">{value}</div>
-
-      <div className="mt-1 text-xs text-muted-foreground md:text-sm">
-        {label}
-      </div>
     </div>
   );
 }

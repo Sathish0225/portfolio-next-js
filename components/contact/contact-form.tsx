@@ -121,7 +121,7 @@ export function ContactForm() {
             <Button
               variant="outline"
               onClick={() => setIsSubmitted(false)}
-              className="mt-4"
+              className="mt-4 rounded-full"
             >
               Send Another Message
             </Button>
@@ -137,7 +137,7 @@ export function ContactForm() {
         >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <div className="flex gap-4 items-start">
+              <div className="grid items-start gap-4 sm:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="name"
@@ -196,7 +196,7 @@ export function ContactForm() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isSubmitting} className="w-full">
+              <Button type="submit" disabled={isSubmitting} className="w-full rounded-full" size="lg">
                 {isSubmitting ? (
                   <motion.div
                     initial={{ opacity: 0 }}
